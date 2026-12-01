@@ -1,0 +1,11 @@
+# Mock-sandbox overlay for docker-compose.yml.
+#
+# Publishes the existing Postgres service on the host loopback so the sandbox
+# scripts can migrate, seed, and run the server on the host. It does not start
+# the application containers and it does not add an ad-server service.
+# Usage: docker compose -f docker-compose.yml -f docker-compose.sandbox.yml up -d postgres
+
+services:
+  postgres:
+    ports:
+      - "127.0.0.1:${SANDBOX_POSTGRES_PORT:-5432}:5432"
