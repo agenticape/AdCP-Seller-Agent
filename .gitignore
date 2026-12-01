@@ -8,6 +8,9 @@ adcp.db
 .env.production
 .env.secrets
 
+# Local mock sandbox runtime (pid file and server logs)
+.sandbox/
+
 # Test configurations (contain test network IDs - should not be in production)
 .gam-test-config.json
 gam_ad_units.json

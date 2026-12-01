@@ -1,3 +1,47 @@
+# Agenticape fork — local mock sandbox
+
+This repository is a fork of [prebid/salesagent](https://github.com/prebid/salesagent), an AdCP sales-agent implementation. Use it to run the seller locally and compare it with the [AdCP spec](https://docs.adcontextprotocol.org). The sections under "Prebid Sales Agent development guide" below are the upstream development guide.
+
+## Run the mock sandbox
+
+One command starts PostgreSQL from the repo's Compose file, applies migrations, seeds a fictional demo tenant on the mock adapter, and serves MCP and A2A:
+
+```bash
+./scripts/sandbox/up.sh
+```
+
+```powershell
+.\scripts\sandbox\up.ps1
+```
+
+Prerequisites: Docker (Docker Desktop on Windows and macOS) and [uv](https://docs.astral.sh/uv/getting-started/installation/). Node.js is required for the compliance check. The scripts write secrets into `.env`, which git ignores. URLs, the demo token, and the stop command are in [docs/sandbox.md](docs/sandbox.md).
+
+## Run tests
+
+```bash
+make quality          # format, lint, typecheck, and unit tests
+tox -e integration    # integration tests; needs PostgreSQL
+./run_all_tests.sh    # the full suite
+```
+
+## AdCP compliance check
+
+With the sandbox listening:
+
+```bash
+npx @adcp/sdk@latest storyboard run http://localhost:8000/mcp media_buy_seller --json --allow-http --auth sandbox-demo-token
+```
+
+`--allow-http` is required for a local HTTP origin. Use `localhost`, not `127.0.0.1`: the demo tenant's host is `localhost`. `--auth sandbox-demo-token` is the demo principal. Without it, the storyboard runner's signed discovery call is rejected with HTTP 401 and no step is graded.
+
+## Rules for this fork
+
+- Use the sandbox and the mock adapter only. Do not connect this checkout to a real ad server, an SSP, or production data. The sandbox scripts accept no adapter other than `mock`, and every start resets the demo tenant to the mock adapter and clears ad-server credentials stored on it.
+- Keep secrets in environment variables, in the gitignored `.env`. Do not commit them.
+- Do not open pull requests or issues on upstream repositories (`prebid/salesagent`, `adcontextprotocol/adcp`, or any other upstream). Keep findings in this fork.
+
+---
+
 # Prebid Sales Agent development guide
 
 ## 🤖 For Claude (AI assistant)

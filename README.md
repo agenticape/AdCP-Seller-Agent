@@ -63,6 +63,20 @@ For production deployment, see the [Quickstart Guide](docs/quickstart.md).
 
 ---
 
+## Local mock sandbox
+
+This fork adds a one-command sandbox that runs the seller on the mock adapter with fictional demo products. It does not connect to a real ad server.
+
+```bash
+./scripts/sandbox/up.sh
+```
+
+On Windows, run `.\scripts\sandbox\up.ps1` in PowerShell.
+
+The command starts PostgreSQL, applies migrations, seeds the demo tenant, and prints the local MCP and A2A URLs and the demo token. The compliance check and the stop command are in [docs/sandbox.md](docs/sandbox.md).
+
+---
+
 ## Publisher Deployment
 
 Publishers deploy their own sales agent. Choose based on your needs:
